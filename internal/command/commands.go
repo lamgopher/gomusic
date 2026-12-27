@@ -195,7 +195,7 @@ func Register(b *bot.Bot, commandIDs map[snowflake.ID]map[string]snowflake.ID) *
 	// disgo dispatches gateway events synchronously: without this, a handler
 	// that waits on the voice connection (conn.Open waits for VOICE_STATE_UPDATE
 	// / VOICE_SERVER_UPDATE) would block the very events it is waiting for.
-	r.Use(middleware.Go)
+	r.Use(middleware.Go, privateReplies)
 
 	for _, c := range registry() {
 		var h handler.SlashCommandHandler
